@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MCQ Extractor Pro</title>
+<style>
+    :root {
+        --primary: #4A90E2;
+        --primary-hover: #357ABD;
+        --gradient: linear-gradient(135deg, #4A90E2, #50E3C2);
+        --bg-light: #f4f6f8;
+        --bg-dark: #12121e; /* darker, but not pure black */
+        --card-light: #ffffff;
+        --card-dark: #1f1f2d; /* slightly lighter than body for contrast */
+        --text-light: #222;
+        --text-dark: #eee;
+        --text-dark-highlight: #ffffff; /* for headings & important text */
+        --shadow: rgba(0, 0, 0, 0.1);
+        --shadow-dark: rgba(0,0,0,0.7);
+        --input-light: #f9f9f9;
+        --input-dark: #2a2a40;
+        --input-border-light: #ddd;
+        --input-border-dark: #555;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--bg-light);
+        color: var(--text-light);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark {
+        background: var(--bg-dark);
+        color: var(--text-dark);
+    }
+
+    .card {
+        background: var(--card-light);
+        border-radius: 25px;
+        padding: 50px 60px;
+        max-width: 750px;
+        width: 95%;
+        box-shadow: 0 15px 40px var(--shadow);
+        transition: background 0.3s, box-shadow 0.3s, color 0.3s;
+        position: relative;
+    }
+
+    body.dark .card {
+        background: var(--card-dark);
+        box-shadow: 0 15px 40px var(--shadow-dark);
+        color: var(--text-dark-highlight);
+    }
+
+    h1 {
+        margin: 0 0 10px 0;
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--primary);
+        
+    }
+
+    body.dark h1 {
+        color: #50E3C2; /* brighter for dark mode */
+    }
+
+    h2 {
+        font-size: 18px;
+        font-weight: 400;
+        color: #555;
+        margin-bottom: 20px;
+        font-size: 25px;
+
+    }
+
+    body.dark h2 {
+        color: #ddd;
+    }
+
+    p {
+        color: #666;
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    body.dark p {
+        color: #ccc;
+    }
+
+    textarea {
+        width: 100%;
+        min-height: 180px;
+        padding: 18px;
+        border-radius: 15px;
+        border: 1px solid var(--input-border-light);
+        background: var(--input-light);
+        font-size: 16px;
+        resize: vertical;
+        transition: all 0.3s ease;
+        box-shadow: inset 0 3px 6px rgba(0,0,0,0.05);
+        color: #222;
+    }
+
+    body.dark textarea {
+        background: var(--input-dark);
+        border: 1px solid var(--input-border-dark);
+        color: #eee;
+        box-shadow: inset 0 3px 6px rgba(0,0,0,0.5);
+    }
+
+    textarea:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 12px rgba(74,144,226,0.4);
+    }
+
+    .btn {
+        padding: 14px 28px;
+        border-radius: 15px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        margin: 10px 5px 0 5px;
+        transition: all 0.3s ease;
+        border: none;
+        font-weight: bold;
+    }
+
+    .btn-primary {
+        background: darkblue;
+        color: white;
+        box-shadow: 0 5px 15px rgba(74,144,226,0.3);
+    }
+
+    .btn-primary:hover {
+        box-shadow: 0 8px 20px rgba(74,144,226,0.4);
+    }
+
+    .btn-secondary {
+        background: red;
+        color: #fafafaff;
+    }
+
+    .btn-secondary:hover {
+        background: #f98b8bff;
+        color: #0d0000ff;
+        box-shadow: 0 8px 20px rgba(90, 4, 2, 0.4);
+
+    }
+
+    body.dark .btn-secondary:hover {
+        background: #444;
+    }
+
+    .download-buttons {
+        margin-top: 25px;
+    }
+
+    .theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        padding: 8px 18px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+        background: var(--primary);
+        color: white;
+    }
+
+    @media(max-width:768px){
+        .card { padding: 35px 25px; }
+        h1 { font-size: 26px; }
+        h2 { font-size: 16px; }
+    }
+</style>
+</head>
+<body>
+    <div class="card">
+        <button class="theme-toggle" onclick="toggleTheme()">🌙 / ☀️</button>
+        <h1>MCQ Extractor Pro</h1>
+        <h2>Extract Multiple Choice Questions</h2>
+        <p>Paste your MCQs below and we'll automatically extract all MCQs for you</p>
+
+        <form method="post">
+            <label for="mcq_text"></label>
+            <textarea name="mcq_text" id="mcq_text" placeholder="Example:&#10;1. What is the capital of France?&#10;A) London&#10;B) Paris&#10;C) Berlin&#10;D) Madrid"></textarea>
+            <br>
+            <button type="submit" class="btn btn-primary">Extract MCQs</button>
+            <button type="reset" class="btn btn-secondary">Clear</button>
+        </form>
+
+        {% if result %}
+            <div class="download-buttons">
+                <button onclick="downloadFile('/download_docx')" class="btn btn-primary">Download DOCX</button>
+                <button onclick="downloadFile('/download_csv')" class="btn btn-primary">Download CSV</button>
+                <button onclick="downloadFile('/download_json')" class="btn btn-primary">Download JSON</button>
+            </div>
+        {% endif %}
+    </div>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle('dark');
+}
+
+function downloadFile(url) {
+    fetch(url, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({mcqs: {{ result | tojson }} })
+    }).then(resp => resp.blob())
+      .then(blob => {
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(blob);
+          if(url.includes("csv")) link.download = "mcqs.csv";
+          else if(url.includes("docx")) link.download = "mcqs.docx";
+          else if(url.includes("json")) link.download = "mcqs.json";
+          link.click();
+      });
+}
+</script>
+</body>
+</html>
